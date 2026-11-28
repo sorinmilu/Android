@@ -98,43 +98,31 @@ Apasati New si scrieti calea catre JDK, inclusiv directorul `bin`:
 
 ![New Path entry](images/environment_variables_3.jpg)
 
+Creati si variabila `JAVA_HOME` (utilizator): valoarea este calea JDK retinuta la instalare, fara `\bin` la final.
+
 ### Verificarea existentei comenzilor
 
-Inchideti PowerShell si deschideti o sesiune noua. Verificati `java`, `javac`, `jar`, `jpackage`.
+Inchideti PowerShell si deschideti o sesiune noua.
 
-```text
-PS C:\Users\MYUSER> java
-Usage: java [options] <mainclass> [args...]
-           (to execute a class)
-   or  java [options] -jar <jarfile> [args...]
-           (to execute a jar file)
-   or  java [options] -m <module>[/<mainclass>] [args...]
-       java [options] --module <module>[/<mainclass>] [args...]
-           (to execute the main class in a module)
-   or  java [options] <sourcefile> [args]
-           (to execute a single source-file program)
+Verificati variabilele de mediu si comenzile necesare la curs:
+
+```powershell
+$env:JAVA_HOME
+[Environment]::GetEnvironmentVariable('JAVA_HOME', 'User')
+[Environment]::GetEnvironmentVariable('JAVA_HOME', 'Machine')
+Test-Path -Path "$env:JAVA_HOME\bin\java.exe"
+$env:Path -split ';' | Where-Object { $_ -match 'Java|Oracle|javapath' }
+
+java -version
+javac -version
+jar --help
+jpackage --help
+Get-Command java | Format-List Source
 ```
 
-```text
-PS C:\Users\MYUSER> javac
-Usage: javac <options> <source files>
-where possible options include:
-  @<filename>                  Read options and filenames from file
-  -d <directory>               Specify where to place generated class files
-  --enable-preview             Enable preview language features.
-```
+`$env:JAVA_HOME` este valoarea din sesiunea curenta. Liniile `User` si `Machine` arata ce este salvat in variabilele de mediu. `Test-Path` trebuie sa returneze `True`. Lista filtrata din `Path` trebuie sa contina directorul `bin` al JDK-ului Oracle (calea adaugata manual); poate aparea si `javapath`, dar comanda `java` trebuie rezolvata catre JDK-ul complet.
 
-```text
-PS C:\Users\MYUSER> jar
-Usage: jar [OPTION...] [ [--release VERSION] [-C dir] files] ...
-Try `jar --help' for more information.
-```
-
-```text
-PS C:\Users\MYUSER> jpackage
-Usage: jpackage <options>
-Use jpackage --help (or -h) for a list of possible options
-```
+La `java -version` trebuie sa apara Java 21. La `Get-Command java`, `Source` trebuie sa fie `java.exe` din directorul `bin` al JDK-ului Oracle, nu doar din `javapath`.
 
 ## install Eclipse OpenJDK using WinGet
 
@@ -165,7 +153,7 @@ $env:Path -split ';'
 
 `JAVA_HOME` trebuie sa fie radacina JDK-ului, nu directorul `bin`. In `Path` trebuie sa apara fie `%JAVA_HOME%\bin`, fie calea completa catre `...\jdk-...\bin`.
 
-Daca `JAVA_HOME` lipseste sau este gresit, folositi acelasi dialog de variabile de mediu ca la Oracle:
+Daca `JAVA_HOME` lipseste sau este gresit, deschideti variabilele de mediu:
 
 ![Environment variables](images/environment_variables_1.jpg)
 
@@ -174,7 +162,7 @@ Creati o variabila de utilizator (sau de sistem, daca preferati):
 - Name: `JAVA_HOME`
 - Value: calea JDK de la `Get-ChildItem` (fara `\bin` la final)
 
-Daca in `Path` nu apare inca `bin`-ul JDK-ului, editati `Path` si adaugati `%JAVA_HOME%\bin`, sau calea completa catre `bin`. Dialogul de editare arata ca la Oracle:
+Daca in `Path` nu apare inca `bin`-ul JDK-ului, editati `Path` si adaugati `%JAVA_HOME%\bin`, sau calea completa catre `bin`.
 
 ![Edit Path](images/environment_variables_2.jpg)
 
@@ -182,9 +170,15 @@ Daca in `Path` nu apare inca `bin`-ul JDK-ului, editati `Path` si adaugati `%JAV
 
 Salvati dialogul, inchideti PowerShell si deschideti o sesiune noua.
 
-Verificati comenzile necesare la curs si sursa executabilului `java`:
+Verificati variabilele de mediu si comenzile necesare la curs:
 
 ```powershell
+$env:JAVA_HOME
+[Environment]::GetEnvironmentVariable('JAVA_HOME', 'User')
+[Environment]::GetEnvironmentVariable('JAVA_HOME', 'Machine')
+Test-Path -Path "$env:JAVA_HOME\bin\java.exe"
+$env:Path -split ';' | Where-Object { $_ -match 'Java|Eclipse Adoptium|javapath' }
+
 java -version
 javac -version
 jar --help
@@ -192,7 +186,9 @@ jpackage --help
 Get-Command java | Format-List Source
 ```
 
-La `java -version` trebuie sa apara OpenJDK 21 si Temurin. La `Get-Command java`, `Source` trebuie sa fie sub `Eclipse Adoptium`, nu sub `Oracle\Java\javapath`.
+`$env:JAVA_HOME` este valoarea din sesiunea curenta. Liniile `User` si `Machine` arata ce este salvat in variabilele de mediu. `Test-Path` trebuie sa returneze `True`. Lista filtrata din `Path` trebuie sa contina `...\Eclipse Adoptium\...\bin` (sau `%JAVA_HOME%\bin` extins).
+
+La `java -version` trebuie sa apara OpenJDK 21 si Temurin. La `Get-Command java`, `Source` trebuie sa fie sub `Eclipse Adoptium`.
 
 # Instalarea Android CLI
 
