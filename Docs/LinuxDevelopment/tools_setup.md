@@ -79,8 +79,10 @@ mkdir -p ~/Android/Sdk/cmdline-tools
 
 ### 1.3 Dezarhivati fisierul descarcat
 
+Numele fișierului se schimbă periodic - verificați. 
+
 ```bash
-unzip commandlinetools.zip -d ~/Android/Sdk/cmdline-tools
+unzip commandlinetools-linux-15859902_latest.zip -d ~/Android/Sdk/cmdline-tools
 ```
 
 ### 1.4 Redenumiti directorul extras
