@@ -7,11 +7,13 @@ Pachetele SDK se instaleaza cu `android sdk`. Dispozitivele virtuale se creeaza 
 <!-- TOC -->
 
 - [Dezvoltare Android pe platforma Windows, fara Android Studio](#dezvoltare-android-pe-platforma-windows-fara-android-studio)
-- [Instalarea Java Development Kit](#instalarea-java-development-kit)
-  - [Descarcarea Java SE](#descarcarea-java-se)
-  - [Instalarea Java SE](#instalarea-java-se)
-  - [Setarea PATH-ului](#setarea-path-ului)
-  - [Verificarea existentei comenzilor](#verificarea-existentei-comenzilor)
+- [Instalare JAVA](#instalare-java)
+  - [Oracle Java SE](#oracle-java-se)
+    - [Descarcarea Java SE](#descarcarea-java-se)
+    - [Instalarea Java SE](#instalarea-java-se)
+    - [Setarea PATH-ului](#setarea-path-ului)
+    - [Verificarea existentei comenzilor](#verificarea-existentei-comenzilor)
+  - [install Eclipse OpenJDK using WinGet](#install-eclipse-openjdk-using-winget)
 - [Instalarea Android CLI](#instalarea-android-cli)
   - [Instalare locala](#instalare-locala)
   - [Verificati instalarea](#verificati-instalarea)
@@ -36,13 +38,17 @@ Pachetele SDK se instaleaza cu `android sdk`. Dispozitivele virtuale se creeaza 
 
 <!-- /TOC -->
 
-# Instalarea Java Development Kit
+# Instalare JAVA
 
 Java este distribuit in doua feluri: JRE (Java Runtime Environment) si JDK (Java Development Kit). Pentru dezvoltare este nevoie de JDK. Android CLI este un binar nativ, dar Gradle si construirea aplicatiilor au in continuare nevoie de un JDK.
 
-JDK poate fi descarcat de la OpenJDK sau de la Oracle, ca parte din distributia "Java Standard Edition" (Java SE). La curs folosim Java SE 21.
+La curs folosim Java 21. Alegeti una dintre variantele de mai jos, nu le instalati pe amandoua. Daca exista doua JDK-uri, PowerShell foloseste primul `java` gasit in `PATH`; intrarea `javapath` de la Oracle are adesea prioritate.
 
-## Descarcarea Java SE
+## Oracle Java SE
+
+JDK Oracle face parte din distributia "Java Standard Edition" (Java SE). Pasii urmatori folosesc installerul de pe site-ul Oracle.
+
+### Descarcarea Java SE
 
 https://www.oracle.com/java/technologies/downloads/#jdk21-windows
 
@@ -50,7 +56,7 @@ https://www.oracle.com/java/technologies/downloads/#jdk21-windows
 
 Descarcati X64 Installer. Obtineti un fisier numit `jdk-21_windows-x64_bin.exe`. Rulati-l. Aveti nevoie de drepturi de administrator pe masina respectiva.
 
-## Instalarea Java SE
+### Instalarea Java SE
 
 ![Administrator request](images/admin_request.jpg)
 
@@ -72,7 +78,7 @@ componentele din `PATH` includ calea adaugata de installer.
 
 ![PATH after install](images/paths_post_install.jpg)
 
-## Setarea PATH-ului
+### Setarea PATH-ului
 
 Apare calea `C:\Program Files\Common Files\Oracle\Java\javapath`, care face disponibile comenzile `java` si `javac`. Directorul acela contine putine fisiere:
 
@@ -92,7 +98,7 @@ Apasati New si scrieti calea catre JDK, inclusiv directorul `bin`:
 
 ![New Path entry](images/environment_variables_3.jpg)
 
-## Verificarea existentei comenzilor
+### Verificarea existentei comenzilor
 
 Inchideti PowerShell si deschideti o sesiune noua. Verificati `java`, `javac`, `jar`, `jpackage`.
 
@@ -129,6 +135,64 @@ PS C:\Users\MYUSER> jpackage
 Usage: jpackage <options>
 Use jpackage --help (or -h) for a list of possible options
 ```
+
+## install Eclipse OpenJDK using WinGet
+
+Alternativa este Eclipse Temurin 21, distributia OpenJDK de la Adoptium. Instalarea prin `winget` foloseste MSI-ul oficial, cu drepturi de administrator. Pachetul configureaza `PATH` la nivel de sistem; `JAVA_HOME` poate fi setat automat la ultima versiune a manifestului, dar merita verificat inainte de Gradle si Android CLI.
+
+Rulati in PowerShell (ca administrator, sau acceptati promptul de ridicare a drepturilor):
+
+```powershell
+winget install -e --id EclipseAdoptium.Temurin.21.JDK --accept-package-agreements --accept-source-agreements
+```
+
+Inchideti PowerShell si deschideti o fereastra noua. Variabilele de mediu nu se reincarca in sesiunea deja deschisa.
+
+Gasiti directorul JDK instalat. Numele folderului include versiunea de patch si se schimba la upgrade:
+
+```powershell
+Get-ChildItem 'C:\Program Files\Eclipse Adoptium'
+```
+
+Retineti calea catre directorul JDK (cel care contine subdirectorul `bin`, de exemplu `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.1-hotspot`).
+
+Verificati variabilele de mediu:
+
+```powershell
+$env:JAVA_HOME
+$env:Path -split ';'
+```
+
+`JAVA_HOME` trebuie sa fie radacina JDK-ului, nu directorul `bin`. In `Path` trebuie sa apara fie `%JAVA_HOME%\bin`, fie calea completa catre `...\jdk-...\bin`.
+
+Daca `JAVA_HOME` lipseste sau este gresit, folositi acelasi dialog de variabile de mediu ca la Oracle:
+
+![Environment variables](images/environment_variables_1.jpg)
+
+Creati o variabila de utilizator (sau de sistem, daca preferati):
+
+- Name: `JAVA_HOME`
+- Value: calea JDK de la `Get-ChildItem` (fara `\bin` la final)
+
+Daca in `Path` nu apare inca `bin`-ul JDK-ului, editati `Path` si adaugati `%JAVA_HOME%\bin`, sau calea completa catre `bin`. Dialogul de editare arata ca la Oracle:
+
+![Edit Path](images/environment_variables_2.jpg)
+
+![New Path entry](images/environment_variables_3.jpg)
+
+Salvati dialogul, inchideti PowerShell si deschideti o sesiune noua.
+
+Verificati comenzile necesare la curs si sursa executabilului `java`:
+
+```powershell
+java -version
+javac -version
+jar --help
+jpackage --help
+Get-Command java | Format-List Source
+```
+
+La `java -version` trebuie sa apara OpenJDK 21 si Temurin. La `Get-Command java`, `Source` trebuie sa fie sub `Eclipse Adoptium`, nu sub `Oracle\Java\javapath`.
 
 # Instalarea Android CLI
 
