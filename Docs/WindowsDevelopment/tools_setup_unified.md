@@ -136,13 +136,40 @@ winget install -e --id EclipseAdoptium.Temurin.21.JDK --accept-package-agreement
 
 Inchideti PowerShell si deschideti o fereastra noua. Variabilele de mediu nu se reincarca in sesiunea deja deschisa.
 
-Gasiti directorul JDK instalat. Numele folderului include versiunea de patch si se schimba la upgrade:
+Instalatorul pune JDK-ul intr-un subfolder al lui `C:\Program Files\Eclipse Adoptium`. Numele acelui subfolder (coloana `Name`) include build-ul exact si se schimba la fiecare upgrade; nu il putem scrie fix in ghid. Comanda de mai jos listeaza subfolderele care exista acum pe calculatorul vostru:
 
 ```powershell
 Get-ChildItem 'C:\Program Files\Eclipse Adoptium'
 ```
 
-Retineti calea catre directorul JDK (cel care contine subdirectorul `bin`, de exemplu `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.1-hotspot`).
+Iesire tipica (numele din `Name` poate fi altul la voi):
+
+```text
+    Directory: C:\Program Files\Eclipse Adoptium
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        29/11/2026     00:04                jdk-21.0.13.10002-hotspot
+```
+
+Din aceasta lista construiti calea completa a JDK-ului (`JAVA_HOME`) din doua parti:
+
+1. Calea parinte, fixa: `C:\Program Files\Eclipse Adoptium`
+2. Numele folderului din coloana `Name`, de exemplu `jdk-21.0.13.10002-hotspot`
+
+Le lipiti cu un backslash intre ele:
+
+```text
+C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
+```
+
+Adica: `C:\Program Files\Eclipse Adoptium` + `\` + `jdk-21.0.13.10002-hotspot`. Directorul rezultat trebuie sa contina subfolderul `bin` (verificati cu `Test-Path` mai jos). In dialogul de variabile de mediu, aceasta cale intreaga este valoarea pentru `JAVA_HOME`.
+
+In PowerShell puteti forma aceeasi cale fara sa o scrieti manual:
+
+```powershell
+Join-Path 'C:\Program Files\Eclipse Adoptium' (Get-ChildItem 'C:\Program Files\Eclipse Adoptium' | Select-Object -ExpandProperty Name -First 1)
+```
 
 Verificati variabilele de mediu:
 
@@ -160,7 +187,7 @@ Daca `JAVA_HOME` lipseste sau este gresit, deschideti variabilele de mediu:
 Creati o variabila de utilizator (sau de sistem, daca preferati):
 
 - Name: `JAVA_HOME`
-- Value: calea JDK de la `Get-ChildItem` (fara `\bin` la final)
+- Value: calea concatenata de mai sus (radacina JDK, fara `\bin` la final)
 
 Daca in `Path` nu apare inca `bin`-ul JDK-ului, editati `Path` si adaugati `%JAVA_HOME%\bin`, sau calea completa catre `bin`.
 
