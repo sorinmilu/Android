@@ -157,7 +157,7 @@ android sdk list --all "system-images/*"
 
 `android sdk list`, fara `--all`, arata doar ce este deja instalat. `--all-versions` arata toate versiunile unui pachet, nu doar pe cea mai noua.
 
-Caile pachetelor folosesc `/`. Exemplu: `platforms/android-36`, `build-tools/36.0.0`. Formele vechi cu `;` (`platforms;android-36`) inca sunt acceptate.
+Caile pachetelor folosesc `/`. Exemplu: `platforms/android-34`, `build-tools/34.0.0`. Formele vechi cu `;` (`platforms;android-34`) inca sunt acceptate.
 
 Componentele care apar in lista:
 
@@ -191,7 +191,7 @@ NDK (Native Development Kit) este un set de instrumente care permite dezvoltarea
 
 **platforms**
 
-Contine platformele Android necesare pentru a construi aplicatii pentru diverse versiuni ale sistemului de operare. Fiecare platforma este asociata cu un nivel API. Exemplu de cale: `platforms/android-36`.
+Contine platformele Android necesare pentru a construi aplicatii pentru diverse versiuni ale sistemului de operare. Fiecare platforma este asociata cu un nivel API. Exemplu de cale: `platforms/android-34`.
 
 **skiaparser**
 
@@ -199,7 +199,7 @@ Instrument care analizeaza fisierele .skia utilizate de Android pentru gestionar
 
 **sources**
 
-Sursele sistemului de operare Android, utile pentru a studia codul platformei. Exemplu: `sources/android-36`.
+Sursele sistemului de operare Android, utile pentru a studia codul platformei. Exemplu: `sources/android-34`.
 
 **system-images**
 
@@ -219,23 +219,23 @@ Daca aplicatia are cod nativ (C/C++), mai sunt necesare `cmake` si `ndk`.
 
 Fiecare versiune de Android are unul sau mai multe niveluri API. Din punct de vedere al dezvoltarii, aplicatia se compileaza pentru un nivel API (`compileSdk`). Ca sa ruleze pe mai multe dispozitive, `minSdk` poate fi un nivel mai mic decat cel folosit la compilare.
 
-La momentul scrierii acestui ghid, platforma stabila curenta documentata de Google este Android 16, API level 36. Android 15 este API 35, Android 14 este API 34. Lista versiunilor se actualizeaza aici:
+La curs aplicatiile se compileaza pentru Android 14, API level 34 (`compileSdk 34`). Lista versiunilor:
 
 https://developer.android.com/tools/releases/platforms
 
 https://apilevels.com/
 
-In comenzile de mai jos, `36` este nivelul folosit la curs. Daca `android sdk list --all "platforms/*"` arata un nivel mai nou pe care il vreti, inlocuiti `36` peste tot cu acel numar. Platforma, build-tools si imaginea de sistem trebuie sa fie din aceeasi familie de API.
+In comenzile de mai jos, `34` este nivelul folosit la curs. Platforma, build-tools si imaginea de sistem sunt toate pentru API 34.
 
 ## Instalarea propriu-zisa
 
 La prima rulare, `android sdk install` afiseaza termenii licentei SDK si ii inregistreaza. Nu mai exista pasul separat `sdkmanager --licenses`.
 
 ```bash
-android sdk install platform-tools emulator platforms/android-36 build-tools/36.0.0
+android sdk install platform-tools emulator platforms/android-34 build-tools/34.0.0
 ```
 
-Daca versiunea `build-tools/36.0.0` nu apare in lista, instalati ultima versiune 36 afisata de:
+Daca versiunea `build-tools/34.0.0` nu apare in lista, instalati versiunea 34 afisata de:
 
 ```bash
 android sdk list --all "build-tools/*"
@@ -244,14 +244,14 @@ android sdk list --all "build-tools/*"
 Apoi, de exemplu:
 
 ```bash
-android sdk install build-tools/36.0.0
+android sdk install build-tools/34.0.0
 ```
 
 Omiterea versiunii dupa `@` instaleaza ultima versiune stabila a pachetului. `@` fixeaza o versiune anume:
 
 ```bash
-android sdk install platforms/android-36
-android sdk install platforms/android-36@1
+android sdk install platforms/android-34
+android sdk install platforms/android-34@1
 ```
 
 Actualizarea pachetelor deja instalate:
@@ -263,13 +263,13 @@ android sdk update
 Un singur pachet:
 
 ```bash
-android sdk update platforms/android-36
+android sdk update platforms/android-34
 ```
 
 Stergerea unui pachet:
 
 ```bash
-android sdk remove platforms/android-34
+android sdk remove platforms/android-33
 ```
 
 ## Adaugati calea catre emulator in PATH
@@ -290,20 +290,20 @@ Gradle este sistemul de automatizare a construirii aplicatiilor. Android CLI nu 
 
 https://gradle.org/releases/
 
-Alegeti varianta Binary-only. Documentatia este oricum disponibila online. In comenzile de mai jos, inlocuiti `X.Y` cu versiunea din numele arhivei descarcate (de exemplu `9.2.0` devine directorul `gradle-9.2.0`).
+Alegeti varianta Binary-only, versiunea 8.11.1. Documentatia este oricum disponibila online. Plugin-ul Android folosit la curs este 8.3.0, iar acesta cere Gradle 8.4 sau mai nou, din linia 8.
 
 ## Dezarhivati arhiva in /opt
 
 Din directorul in care s-a descarcat arhiva:
 
 ```bash
-sudo unzip gradle-X.Y-bin.zip -d /opt
+sudo unzip gradle-8.11.1-bin.zip -d /opt
 ```
 
 ## Creati un symlink de la versiune catre /opt/gradle
 
 ```bash
-sudo ln -sfn /opt/gradle-X.Y /opt/gradle
+sudo ln -sfn /opt/gradle-8.11.1 /opt/gradle
 ```
 
 `-sfn` inlocuieste un symlink vechi, asa ca aceeasi comanda foloseste si la o versiune noua.
@@ -353,13 +353,13 @@ Imaginea de sistem se instaleaza separat. Pe un PC x86-64 cu KVM, alegeti o imag
 Vedeti ce imagini exista pentru API-ul instalat:
 
 ```bash
-android sdk list --all "system-images/*android-36*"
+android sdk list --all "system-images/*android-34*"
 ```
 
 Instalati o imagine Google APIs pentru x86-64. Daca aceasta cale exacta lipseste din lista, folositi una afisata de comanda de mai sus, cu `google_apis` (sau `google_apis_playstore`, daca aveti nevoie de Play Store) si `x86_64`:
 
 ```bash
-android sdk install system-images/android-36/google_apis/x86_64
+android sdk install system-images/android-34/google_apis/x86_64
 ```
 
 Dispozitivul virtual se creeaza dintr-un profil de forma, nu dintr-un model de telefon (`pixel_7` nu mai este un argument). Profilul este un argument positional. Numele AVD-ului este numele profilului.

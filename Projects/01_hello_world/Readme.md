@@ -214,9 +214,9 @@ Specifică versiunea SDK-ului Android pe care aplicația îl va utiliza pentru a
 
 **applicationId:** ID-ul aplicației, care este utilizat pentru a identifica aplicația pe dispozitivele Android. Acesta ar trebui să fie unic. 
 
-**minSdk:** Versiunea minimă de Android pe care aplicația o va accepta. În acest caz, aplicația va rula pe dispozitive cu Android 9.0 (API 28) sau mai noi. 
+**minSdk:** Versiunea minimă de Android pe care aplicația o va accepta. În acest caz, aplicația va rula pe dispozitive cu Android 5.0 (API 21) sau mai noi.
 
-**targetSdk:** Versiunea de Android pentru care aplicația este optimizată. De obicei, aceasta ar trebui să fie setată la ultima versiune stabilă a SDK-ului. 
+**targetSdk:** Versiunea de Android pentru care aplicația este optimizată. La curs aceasta este API 34, Android 14. 
 
 **versionCode:** Un număr de versiune intern folosit pentru a diferenția versiunile aplicației. Acesta este utilizat de Google Play pentru a determina dacă o versiune a aplicației este mai recentă decât alta. 
 
@@ -227,7 +227,7 @@ Specifică versiunea SDK-ului Android pe care aplicația îl va utiliza pentru a
 ``` groovy
     defaultConfig {
         applicationId "ro.makore.hello_world"
-        minSdk 28
+        minSdk 21
         targetSdk 34
         versionCode 1
         versionName "1.0"
@@ -523,7 +523,7 @@ android {
 
     defaultConfig {
         applicationId "ro.makore.hello_world"
-        minSdk 28
+        minSdk 21
         targetSdk 34
         versionCode 1
         versionName "1.0"

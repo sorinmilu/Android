@@ -19,12 +19,12 @@ Lista tuturor pachetelor disponivile
 
 Identificarea unei imagini de sistem pentru un anumit API level
 
-    sdkmanager --list | findstr android-35 [Windows]
-    sdkmanager --list | grep android-35 [Linux]
+    sdkmanager --list | findstr android-34 [Windows]
+    sdkmanager --list | grep android-34 [Linux]
 
 Instalarea unei imagini de sistem
 
-    sdkmanager "system-images;android-35;google_apis;x86_64"
+    sdkmanager "system-images;android-34;google_apis;x86_64"
 
 
 

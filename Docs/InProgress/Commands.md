@@ -279,14 +279,14 @@ This could guide you step-by-step:
 ## Installing system images 
 
 ```bash
-sdkmanager "system-images;android-35;google_apis;x86_64"
+sdkmanager "system-images;android-34;google_apis;x86_64"
 Warning: Errors during XML parse:
 Warning: Additionally, the fallback loader failed to parse the XML.
 [=======================================] 100%
 ```
 
 ```bash
-avdmanager create avd -n 'kriklik' -k "system-images;android-35;google_apis;x86_64" -d pixel_7
+avdmanager create avd -n 'kriklik' -k "system-images;android-34;google_apis;x86_64" -d pixel_7
 [=======================================] 100% Fetch remote repository...
 Auto-selecting single ABI x86_64
 ```
@@ -301,7 +301,7 @@ cat ~/.android/avd/kriklik.ini
 avd.ini.encoding=UTF-8
 path=/home/sorin/.android/avd/kriklik.avd
 path.rel=avd/kriklik.avd
-target=android-35
+target=android-34
 ```
 
 ```bash

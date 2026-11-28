@@ -113,9 +113,9 @@ export PATH=$PATH:$ANDROID_SDK_ROOT/emulator
 
 ## 3. Install Gradle
 
-### 3.1.  Download the latest Gradle distribution from https://gradle.org/releases
+### 3.1.  Download Gradle 8.11.1 from https://gradle.org/releases
 
-The current Gradle release is version 8.11, released on 11 Nov 2024. The distribution zip file comes in two flavors:
+The Gradle version used in the course is 8.11.1. The distribution zip file comes in two flavors:
 
 - Binary-only
 - Complete, with docs and sources
@@ -130,7 +130,7 @@ sudo unzip commandlinetools.zip -d /opt
 ### 3.3. Create a symlink from /opt/gradle-version to /opt/gradle
 
 ```bash
-ln -s /opt/gradle-8.11/ /opt/gradle
+ln -s /opt/gradle-8.11.1/ /opt/gradle
 ```
 
 ### 3.4. Add gradle bin directory to your path
@@ -148,11 +148,8 @@ export PATH=$PATH:/opt/gradle/bin
 gradle -v
 
 ------------------------------------------------------------
-Gradle 8.11
+Gradle 8.11.1
 ------------------------------------------------------------
-
-Build time:    2024-11-11 13:58:01 UTC
-Revision:      b2ef976169a05b3c76d04f0fa76a940859f96fa4
 
 Kotlin:        2.0.20
 Groovy:        3.0.22

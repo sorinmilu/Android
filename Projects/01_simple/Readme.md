@@ -239,7 +239,7 @@ android {
 
     defaultConfig {
         applicationId "ro.makore.akrilki_01"
-        minSdk 28
+        minSdk 21
         targetSdk 34
         versionCode 1
         versionName "1.0"

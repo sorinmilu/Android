@@ -18,7 +18,7 @@
     - [Instalarea propriu-zisa](#instalarea-propriu-zisa)
     - [Adaugati calea catre emulator in variabila PATH in ~/.bashrc](#adaugati-calea-catre-emulator-in-variabila-path-in-bashrc)
   - [3. Install Gradle](#3-install-gradle)
-    - [3.1.  Descărcați cea mai recentă versiune de Gradle de la https://gradle.org/releases](#31--descărcați-cea-mai-recentă-versiune-de-gradle-de-la-httpsgradleorgreleases)
+    - [3.1.  Descărcați Gradle 8.11.1 de la https://gradle.org/releases](#31--descărcați-gradle-8111-de-la-httpsgradleorgreleases)
     - [3.2. Dezarhivați arhica in directorul /opt](#32-dezarhivați-arhica-in-directorul-opt)
     - [3.3. Creați un simlink de la /opt/gradle-version catre /opt/gradle](#33-creați-un-simlink-de-la-optgradle-version-catre-optgradle)
     - [3.4. Adăugați directorul bin din /opt/gradle la calea dvs.](#34-adăugați-directorul-bin-din-optgradle-la-calea-dvs)
@@ -215,9 +215,9 @@ Gradle este un sistem de automatizare a construirii aplicatiilor. Este frecvent 
 
 Gradle gestionează cu ușurință bibliotecile externe (de exemplu, prin integrarea cu Maven Central sau alte repository-uri) si permite automatizarea întregului flux de lucru, de la compilare la testare și livrare.
 
-### 3.1.  Descărcați cea mai recentă versiune de Gradle de la https://gradle.org/releases
+### 3.1.  Descărcați Gradle 8.11.1 de la https://gradle.org/releases
 
-Versiunea curentă de Gradle acum este 8.11, apărută pe 11 Nov 2024. Distributia apare în două variante:
+Versiunea de Gradle folosita la curs este 8.11.1. Distributia apare în două variante:
 
 - Binary-only
 - Complete, with docs and sources
@@ -233,7 +233,7 @@ sudo unzip commandlinetools.zip -d /opt
 ### 3.3. Creați un simlink de la /opt/gradle-version catre /opt/gradle
 
 ```bash
-ln -s /opt/gradle-8.11/ /opt/gradle
+ln -s /opt/gradle-8.11.1/ /opt/gradle
 ```
 
 ### 3.4. Adăugați directorul bin din /opt/gradle la calea dvs.
@@ -251,11 +251,8 @@ export PATH=$PATH:/opt/gradle/bin
 gradle -v
 
 ------------------------------------------------------------
-Gradle 8.11
+Gradle 8.11.1
 ------------------------------------------------------------
-
-Build time:    2024-11-11 13:58:01 UTC
-Revision:      b2ef976169a05b3c76d04f0fa76a940859f96fa4
 
 Kotlin:        2.0.20
 Groovy:        3.0.22

@@ -121,12 +121,12 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.4.2'
+        classpath 'com.android.tools.build:gradle:8.3.0'
     }
 }
 ```
 
-**Note:** "Creez fișierul `build.gradle` la rădăcină. Blocul `buildscript` definește depozitele și dependențele necesare pentru construirea proiectului. Aici adăugăm plugin-ul Gradle pentru Android, versiunea 8.4.2."
+**Note:** "Creez fișierul `build.gradle` la rădăcină. Blocul `buildscript` definește depozitele și dependențele necesare pentru construirea proiectului. Aici adăugăm plugin-ul Gradle pentru Android, versiunea 8.3.0."
 
 **Checkpoint:** Fișierul `build.gradle` rădăcină este creat și conține configurația pentru plugin-ul Android.
 

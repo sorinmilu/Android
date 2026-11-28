@@ -230,7 +230,7 @@ android sdk list --all "system-images/*"
 
 `android sdk list`, fara `--all`, arata doar ce este deja instalat. `--all-versions` arata toate versiunile unui pachet, nu doar pe cea mai noua.
 
-Caile pachetelor folosesc `/`. Exemplu: `platforms/android-36`, `build-tools/36.0.0`. Formele vechi cu `;` (`platforms;android-36`) inca sunt acceptate. In PowerShell, un argument care contine `;` trebuie pus intre ghilimele. Cu `/` nu este nevoie.
+Caile pachetelor folosesc `/`. Exemplu: `platforms/android-34`, `build-tools/34.0.0`. Formele vechi cu `;` (`platforms;android-34`) inca sunt acceptate. In PowerShell, un argument care contine `;` trebuie pus intre ghilimele. Cu `/` nu este nevoie.
 
 Componentele care apar in lista:
 
@@ -264,7 +264,7 @@ NDK (Native Development Kit) permite dezvoltarea aplicatiilor Android in C si C+
 
 **platforms**
 
-Platformele Android pentru care se compileaza aplicatia. Fiecare platforma este asociata cu un nivel API. Exemplu: `platforms/android-36`.
+Platformele Android pentru care se compileaza aplicatia. Fiecare platforma este asociata cu un nivel API. Exemplu: `platforms/android-34`.
 
 **skiaparser**
 
@@ -272,7 +272,7 @@ Instrument care analizeaza fisierele .skia utilizate de Android pentru grafica.
 
 **sources**
 
-Sursele platformei Android, utile pentru a studia codul sistemului. Exemplu: `sources/android-36`.
+Sursele platformei Android, utile pentru a studia codul sistemului. Exemplu: `sources/android-34`.
 
 **system-images**
 
@@ -292,13 +292,13 @@ Daca aplicatia are cod nativ (C/C++), mai sunt necesare `cmake` si `ndk`.
 
 Fiecare versiune de Android are unul sau mai multe niveluri API. Aplicatia se compileaza pentru un nivel API (`compileSdk`). Ca sa ruleze pe mai multe dispozitive, `minSdk` poate fi un nivel mai mic decat cel folosit la compilare. Platforma SDK, build-tools si imaginea de sistem folosite la dezvoltare trebuie sa fie din aceeasi familie de API. Ele nu sunt, prin ele insele, versiunea minima pe care poate rula aplicatia.
 
-La momentul scrierii acestui ghid, platforma stabila curenta documentata de Google este Android 16, API level 36. Android 15 este API 35, Android 14 este API 34. Lista versiunilor:
+La curs aplicatiile se compileaza pentru Android 14, API level 34 (`compileSdk 34`). Lista versiunilor:
 
 https://developer.android.com/tools/releases/platforms
 
 https://apilevels.com/
 
-In comenzile de mai jos, `36` este nivelul folosit la curs. Daca `android sdk list --all "platforms/*"` arata un nivel mai nou pe care il vreti, inlocuiti `36` peste tot cu acel numar.
+In comenzile de mai jos, `34` este nivelul folosit la curs. Platforma, build-tools si imaginea de sistem sunt toate pentru API 34.
 
 ## Instalarea propriu-zisa
 
@@ -307,18 +307,18 @@ La prima rulare, `android sdk install` afiseaza termenii licentei SDK si ii inre
 Pe un PC Windows x86-64, imaginea de emulator este `x86_64`:
 
 ```powershell
-android sdk install platform-tools emulator platforms/android-36 build-tools/36.0.0
-android sdk list --all "system-images/*android-36*"
-android sdk install system-images/android-36/google_apis/x86_64
+android sdk install platform-tools emulator platforms/android-34 build-tools/34.0.0
+android sdk list --all "system-images/*android-34*"
+android sdk install system-images/android-34/google_apis/x86_64
 ```
 
-Daca versiunea `build-tools/36.0.0` sau calea imaginii nu apar in lista, folositi una afisata de `android sdk list`. Pentru imagine, preferati `google_apis` (sau `google_apis_playstore`, daca aveti nevoie de Play Store) si `x86_64`.
+Daca versiunea `build-tools/34.0.0` sau calea imaginii nu apar in lista, folositi una afisata de `android sdk list`. Pentru imagine, preferati `google_apis` (sau `google_apis_playstore`, daca aveti nevoie de Play Store) si `x86_64`.
 
 Omiterea versiunii dupa `@` instaleaza ultima versiune stabila. `@` fixeaza o versiune anume:
 
 ```powershell
-android sdk install platforms/android-36
-android sdk install platforms/android-36@1
+android sdk install platforms/android-34
+android sdk install platforms/android-34@1
 ```
 
 Actualizarea pachetelor deja instalate:
@@ -330,13 +330,13 @@ android sdk update
 Un singur pachet:
 
 ```powershell
-android sdk update platforms/android-36
+android sdk update platforms/android-34
 ```
 
 Stergerea unui pachet:
 
 ```powershell
-android sdk remove platforms/android-34
+android sdk remove platforms/android-33
 ```
 
 Emulatorul foloseste accelerarea hardware din Windows (Windows Hypervisor Platform / Hyper-V). Daca pornirea esueaza cu un mesaj despre accelerare, activati "Windows Hypervisor Platform" din "Turn Windows features on or off", apoi reporniti calculatorul.
@@ -345,15 +345,13 @@ Emulatorul foloseste accelerarea hardware din Windows (Windows Hypervisor Platfo
 
 Gradle este sistemul de automatizare a construirii aplicatiilor. Android CLI nu il inlocuieste. Proiectele Android il folosesc pentru compilare, testare si impachetare, de obicei prin wrapper-ul `gradlew.bat` generat in proiect. O instalare de sistem este utila ca sa puteti rula `gradle` inainte sa existe un proiect.
 
-Descarcati varianta Binary-only de la https://gradle.org/releases/. Documentatia este oricum disponibila online.
+Descarcati varianta Binary-only a lui Gradle 8.11.1 de la https://gradle.org/releases/. Documentatia este oricum disponibila online. Plugin-ul Android folosit la curs este 8.3.0, iar acesta cere Gradle 8.4 sau mai nou, din linia 8.
 
-Dezarhivati arhiva intr-un director stabil, de exemplu:
+Dezarhivati arhiva intr-un director stabil. Arhiva contine deja directorul `gradle-8.11.1`. In `Path` intra directorul `bin` din interiorul lui:
 
 ```text
-C:\Users\MYUSER\Android\gradle-X.Y\bin
+C:\Users\MYUSER\Android\gradle-8.11.1\bin
 ```
-
-`X.Y` este versiunea din numele arhivei.
 
 Adaugati directorul `bin` in `Path`-ul utilizatorului:
 
@@ -375,7 +373,7 @@ android sdk list
 
 `adb version` trebuie sa arate `adb.exe` din directorul `platform-tools` de sub `ANDROID_HOME`.
 
-`gradle -v` trebuie sa arate versiunea pe care ati despachetat-o.
+`gradle -v` trebuie sa arate Gradle 8.11.1.
 
 `android emulator list` inlocuieste `avdmanager`. Inainte de crearea unui dispozitiv, lista este goala. `emulator -version` confirma binarul din pachetul `emulator`.
 
@@ -383,11 +381,11 @@ android sdk list
 
 ```text
 Installed packages:
-  build-tools/36.0.0                              Android SDK Build-Tools 36
+  build-tools/34.0.0                              Android SDK Build-Tools 34
   emulator                                        Android Emulator
   platform-tools                                  Android SDK Platform-Tools
-  platforms/android-36                            Android SDK Platform 36
-  system-images/android-36/google_apis/x86_64     Google APIs Intel x86_64 Atom System Image
+  platforms/android-34                            Android SDK Platform 34
+  system-images/android-34/google_apis/x86_64     Google APIs Intel x86_64 Atom System Image
 ```
 
 # Emulator

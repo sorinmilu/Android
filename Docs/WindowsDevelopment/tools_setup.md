@@ -274,7 +274,7 @@ Evident, daca dorim sa construim o aplicatie care sa aiba cod nativ (c/c++) este
 
 ### Versiuni Android
 
-Android are mai multe versiuni, incepand de la Android 1 si terminand cu Android 15. Fiecare versiune are una sau mai multe API-uri corespunzatoare (subversiuni). Versiunile initiale au de obicei mai multe niveluri API in timp ce versiunile mai recente au una sau 2. Din acest motiv, desi versiunea principala de Android cea mai recenta este 15, ea corespunde cu API Level 35. Din punct de vedere al dezvoltarii, aplicatiile noastre trebuie sa fie compilate pentru un anumit nivel API. Acestea de obicei nu vor rula si pe nivele inferioare, daca dorim ca aplicatia noastra sa ruleze pe mai multe dispozitive este o idee buna sa "tintim" un nivel de API inferior. 
+La curs aplicatiile se compileaza pentru Android 14, API level 34. `compileSdk` si `targetSdk` sunt 34. `minSdk` ramane mai mic, ca aplicatia sa poata rula si pe telefoane mai vechi. 
 
 Un nivel API (API level) reprezintă o versiune specifică a sistemului de operare Android, care definește setul de funcționalități și caracteristici disponibile pentru dezvoltatori. Fiecare versiune a Android are un nivel API corespunzător. Impreuna cu acest nivel API va trebui sa avem in timpul dezvoltarii pachetul SDK corespunzator acestui nivel. 
 
@@ -288,11 +288,11 @@ https://apilevels.com/
 Instalrea propriu-zisa se face cu ajutorul utilitarului sdkmanager caruia i se da o comanda de tipul urmator: 
 
 ```sh
-sdkmanager.bat "platform-tools" "build-tools;35.0.0" "platforms;android-26" "emulator" "system-images;android-26;google_apis;x86" "cmdline-tools;latest"
+sdkmanager.bat "platform-tools" "build-tools;34.0.0" "platforms;android-34" "emulator" "system-images;android-34;google_apis;x86_64" "cmdline-tools;latest"
 
 ```
 
-Evident, alegeti versiunile dorite. Build-Tools poate fi cat mai recent posibil dar platforma si imaginile de sistem trebuie sa corespunda cu versiunea minima de Android pe care doriti ca aplicatia dvs. sa poata rula. 
+Comanda de mai sus instaleaza platforma 34, build-tools 34.0.0 si imaginea de sistem pentru API 34. 
 
 Adaugati urmatoarele componente la PATH
 
@@ -427,7 +427,7 @@ Continutul variabilei PATH este astfel:
 ## Creati un avd
 
 ```sh
-avdmanager.bat create avd -n 'winkril' -k  "system-images;android-26;google_apis;x86" -d pixel_7
+avdmanager.bat create avd -n 'winkril' -k  "system-images;android-34;google_apis;x86_64" -d pixel_7
 ```
 
 ## Porniti emulatorul
